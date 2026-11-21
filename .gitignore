@@ -1,0 +1,12 @@
+# Dados: não republicar (política do Inside Airbnb). Baixar localmente com o notebook.
+data/
+
+# Segredos e ambiente
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
