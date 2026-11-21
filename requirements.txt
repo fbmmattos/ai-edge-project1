@@ -1,5 +1,10 @@
-# Versões testadas na execução de 20 nov 2026
+# Versions tested on 20 Nov 2026 (Python 3.13, macOS)
 pandas==2.3.3
 numpy==2.2.6
 scikit-learn==1.7.2
+matplotlib==3.11.2
 ipykernel==7.3.0
+# notebook 02 (text embeddings)
+sentence-transformers==6.3.0
+transformers==5.23.0
+torch==2.15.0
