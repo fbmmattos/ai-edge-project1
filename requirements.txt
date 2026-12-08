@@ -8,3 +8,8 @@ ipykernel==7.3.0
 sentence-transformers==6.3.0
 transformers==5.23.0
 torch==2.15.0
+# Project 2 copilot (copilot/)
+anthropic>=1.8
+joblib>=1.4
+tabulate>=0.9
+certifi

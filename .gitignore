@@ -10,3 +10,8 @@ data/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Project 2: derived from Inside Airbnb data (no republication) and local settings
+copilot/artifacts/
+copilot/results/**/eval_listings.csv
+.DS_Store

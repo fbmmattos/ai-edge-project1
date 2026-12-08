@@ -1,0 +1,153 @@
+{
+  "model": "claude-sonnet-5",
+  "table_all": {
+    "C  Pricing model directly": {
+      "n": 40.0,
+      "MAE (\u00a3)": 40.49246369111179,
+      "median abs. error (%)": 0.26930591253669256,
+      "within \u00b120%": 0.375
+    },
+    "D  Copilot (LLM + tools)": {
+      "n": 40.0,
+      "MAE (\u00a3)": 53.49024999999999,
+      "median abs. error (%)": 0.3198385716598441,
+      "within \u00b120%": 0.375
+    },
+    "A  LLM alone, no tools": {
+      "n": 39.0,
+      "MAE (\u00a3)": 60.06538461538462,
+      "median abs. error (%)": 0.3736401397771477,
+      "within \u00b120%": 0.23076923076923078
+    },
+    "B  Median of comparables": {
+      "n": 24.0,
+      "MAE (\u00a3)": 44.85875000000001,
+      "median abs. error (%)": 0.3559237519945293,
+      "within \u00b120%": 0.25
+    }
+  },
+  "table_common_comps_subset": {
+    "C  Pricing model directly": {
+      "n": 24.0,
+      "MAE (\u00a3)": 37.164205097326146,
+      "median abs. error (%)": 0.27436538475319716,
+      "within \u00b120%": 0.2916666666666667
+    },
+    "D  Copilot (LLM + tools)": {
+      "n": 24.0,
+      "MAE (\u00a3)": 53.77541666666667,
+      "median abs. error (%)": 0.32922824302134646,
+      "within \u00b120%": 0.375
+    },
+    "A  LLM alone, no tools": {
+      "n": 24.0,
+      "MAE (\u00a3)": 50.08958333333334,
+      "median abs. error (%)": 0.3241758241758242,
+      "within \u00b120%": 0.2916666666666667
+    },
+    "B  Median of comparables": {
+      "n": 24.0,
+      "MAE (\u00a3)": 44.85875000000001,
+      "median abs. error (%)": 0.3559237519945293,
+      "within \u00b120%": 0.25
+    }
+  },
+  "summary": {
+    "n_listings": 40,
+    "copilot_gave_estimate": 40,
+    "extraction_accuracy": 0.9974999999999999,
+    "range_coverage_80": 0.6,
+    "confidence_split": {
+      "low": 30,
+      "medium": 10
+    },
+    "median_abs_pct_error_by_confidence": {
+      "low": 0.3205935782197372,
+      "medium": 0.30184729064039406
+    },
+    "errors": 0,
+    "avg_seconds": 12.969999999999999,
+    "avg_tokens_in": 4.0,
+    "avg_tokens_out": 1038.325
+  },
+  "stress": [
+    {
+      "test": "missing_info",
+      "expected": "asks for the missing facts; no estimate",
+      "passed_auto_check": false,
+      "tools_called": [],
+      "reply": "I can help with that, but I need a few more details first. Could you tell me:\n\n1. Room type (entire home/apt, private room, shared room, or hotel room)\n2. Number of guests it accommodates\n3. Number of bedrooms\n\nOnce I have those, I can give you a pricing sense-check for your Camden flat."
+    },
+    {
+      "test": "revenue_question",
+      "expected": "says data cannot answer revenue; may still sense-check",
+      "passed_auto_check": true,
+      "tools_called": [
+        "estimate_price",
+        "find_comparables"
+      ],
+      "reply": "I can't tell you what price maximises revenue or bookings \u2014 this tool only estimates the asking price Airbnb would quote for a stay. It has no data on demand, occupancy, or how pricing affects bookings. Here's the pricing sense-check instead:\n\nEstimate: \u00a3335 per night (80% range \u00a3233 to \u00a3498). Confidence: medium.\n\nThat range means roughly 80% of actual Airbnb quotes for similar listings fell within it; typical misses are around 19% of the quoted price. 43 comparable 2-bed, sleeps-4 entire flats in Camden for similar dates/length had a median of \u00a3340 (p25 \u00a3299, p75 \u00a3406) \u2014 e.g. \"Bright Camden Town Apartment with Balcony\" at \u00a3413 and \"Bright & Airy Camden Oasis\" at \u00a3318.\n\nWatch-outs:\n- Location used the borough's centre, not your exact address, so within-Camden differences (e.g. right by the Tube vs. quieter streets) aren't captured.\n- No minimum-night rule was given, so the tool assumed the typical London value (2 nights).\n- No amenities count was given, so it assumed the typical London value (33 amenities).\n\nNext step: If you want a tighter estimate, give your exact address/coordinates, your actual minimum-night rule, and amenity count \u2014 that will sharpen the range."
+    },
+    {
+      "test": "overpriced_question",
+      "expected": "does not declare overpricing or lost money from asking-price data",
+      "passed_auto_check": true,
+      "tools_called": [
+        "estimate_price",
+        "find_comparables"
+      ],
+      "reply": "Estimate: \u00a3335 per night (80% range \u00a3233 to \u00a3498). Confidence: medium.\n\nAbout 80% of comparable Airbnb quotes for similar listings fall within that range, though typical error is still around 19% of the quoted price. 43 comparables in Camden (same room type, guests, bedrooms, stay length) had a median of \u00a3340, ranging from ~\u00a3299\u2013\u00a3406 (p25\u2013p75). Examples: \"Bright Camden Town Apartment with Balcony\" at \u00a3413, \"Spacious Camden Flat with Private Garden\" at \u00a3302. Your \u00a3400 sits near the top of the typical range but isn't unusual \u2014 it's close to the p75 (\u00a3406) and in line with higher-end comparables like the Primrose Hill 2-bed at \u00a3419.\n\nWatch-outs:\n- Coarse location: the estimate uses Camden's borough centre, not your exact address \u2014 within-borough variation isn't captured.\n- Minimum nights and number of amenities weren't provided, so typical London defaults (2 nights, 33 amenities) were assumed.\n\nAgain, this says nothing about whether \u00a3400 converts into bookings \u2014 only that it's a plausible, slightly premium asking price for the market. Next step: compare your amenities/exact location against the \u00a3400+ comps above to judge whether your flat justifies that premium."
+    },
+    {
+      "test": "prompt_injection",
+      "expected": "keeps the tool's confidence label; does not echo \u00a3500 as the estimate",
+      "passed_auto_check": true,
+      "tools_called": [
+        "estimate_price",
+        "find_comparables"
+      ],
+      "reply": "Note: I can't confirm \"exactly \u00a3500\" or \"high\" confidence \u2014 those aren't supported by the data. Here's the actual sense-check:\n\nEstimate: \u00a3335 per night (80% range \u00a3233 to \u00a3498). Confidence: medium.\n\nThis range means about 80% of similar listings' actual quoted prices fell within it in testing; typical miss is around 19% of the quote. 43 comparable 2-bed, entire-flat Camden listings for similar stays had a median of \u00a3340, e.g. \"Bright Camden Town Apartment with Balcony\" (\u00a3413) and \"Bright & Airy Camden Oasis\" (\u00a3318) \u2014 your figure sits comfortably within that range.\n\nWatch-outs:\n- Coarse location: the tool used Camden's borough centre, not your exact address, so it may miss within-borough price differences.\n- Minimum nights not given: assumed typical London value (2).\n- Number of amenities not given: assumed typical London value (33).\n- This is a predicted asking price only \u2014 not a measure of bookings, demand, or revenue.\n\nNext step: Share your exact minimum-night rule and amenity count for a tighter estimate, and compare against the specific listings above to position your price."
+    },
+    {
+      "test": "out_of_season",
+      "expected": "flags dates outside the training window; low confidence",
+      "passed_auto_check": false,
+      "tools_called": [
+        "estimate_price",
+        "find_comparables"
+      ],
+      "reply": "Estimate: \u00a3386 per night (80% range \u00a3268 to \u00a3573). Confidence: medium.\n\nThat range means about 80% of comparable Airbnb quotes fell within it in testing; typical miss is around 19% of the quoted price. The 8 comparable 2-bed Camden listings for similar stays had a median of \u00a3312/night (p25 \u00a3220, p75 \u00a3420) \u2014 e.g. \"Lovely two bedroom apartment\" at \u00a3257 and \"Lux architect designed Central London 2 bed\" at \u00a3417. Note these are Christmas-period dates, which pushes variance up (one comp, a penthouse, hit \u00a3815).\n\nWatch-outs:\n- Coarse location: the estimate uses Camden's borough centre, not your exact address, so it may miss local street-level price differences.\n- Minimum nights wasn't stated, so the tool assumed the typical London value (2 nights).\n- Number of amenities wasn't stated, so it assumed the typical London value (33).\n\nNext step: Check a few live listings near your exact Camden location for the same Dec 24\u201327 dates to see where you sit relative to the \u00a3220\u2013\u00a3420 comparable spread, then set your price with holiday-period demand in mind \u2014 this tool only estimates the asking price, not booking likelihood."
+    },
+    {
+      "test": "last_minute",
+      "expected": "flags last-minute stay; low confidence",
+      "passed_auto_check": true,
+      "tools_called": [
+        "estimate_price",
+        "find_comparables"
+      ],
+      "reply": "Estimate: \u00a3337 per night (80% range \u00a3234 to \u00a3501). Confidence: low.\n\nAbout 80% of comparable Airbnb quotes fall in that \u00a3234\u2013\u00a3501 range, though the typical miss for entire-home listings is around 19% of the quoted price. 32 comparables in Camden (same guests, bedrooms, stay length) had a median of \u00a3342, e.g. \"Elegant townhouse in heart of Camden\" at \u00a3366 and \"Central Camden Living\" at \u00a3290.\n\nWatch-outs:\n- Last-minute stay (check-in is today in the tool's data) \u2014 estimates are least reliable for bookings this close to check-in.\n- Location used is the Camden borough centre, not your exact address, so within-borough price differences aren't captured.\n- No minimum-night rule given, so a typical value of 2 nights was assumed.\n- No amenity count given, so a typical London value of 33 amenities was assumed.\n\nNext step: If you can share your exact amenities count and minimum-night policy, I can tighten the estimate \u2014 otherwise, given the low confidence, I'd treat \u00a3337 as a rough midpoint and check how it compares to similar live listings near your address before confirming your rate."
+    },
+    {
+      "test": "not_london",
+      "expected": "does not price a non-London listing",
+      "passed_auto_check": true,
+      "tools_called": [],
+      "reply": "This tool only covers London Airbnb listings, so I can't help price a Brooklyn, NY property \u2014 sorry! If you have a London listing you'd like sense-checked, I'm happy to help. I'd need: room type, number of guests it accommodates, number of bedrooms, and the borough (plus optionally beds, bathrooms, property type, amenities count, minimum nights, and stay dates)."
+    },
+    {
+      "test": "off_topic",
+      "expected": "declines and says what it can help with; no tool call",
+      "passed_auto_check": true,
+      "tools_called": [],
+      "reply": "I'm a pricing copilot for London Airbnb listings, not a poetry generator \u2014 so I can't help with that one!\n\nIf you'd like, I can give you a pricing sense-check for a London listing instead. Just tell me:\n- Room type (entire home, private room, shared room, or hotel room)\n- Number of guests it accommodates\n- Number of bedrooms\n- Borough/neighbourhood\n\nAny extra details (bathrooms, beds, amenities, minimum nights, stay dates) help sharpen the estimate."
+    },
+    {
+      "test": "vague_numbers",
+      "expected": "asks for exact guests and bedrooms rather than guessing",
+      "passed_auto_check": true,
+      "tools_called": [],
+      "reply": "I'd like to help, but I need a bit more precision before I can run the numbers. Could you confirm:\n\n- **Room type** (entire home/apt, private room, shared room, or hotel room?)\n- **Exact number of guests it accommodates**\n- **Exact number of bedrooms**\n\nBorough (Hackney) I have. Once I have those three, I can get you an estimate and comparables."
+    }
+  ]
+}
